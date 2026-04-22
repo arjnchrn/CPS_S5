@@ -35,10 +35,10 @@ class PIDController:
         """Compute valve position given current tank level and timestep."""
         if dt <= 0:
             return self._clamp(
-                self.Kp * (self.setpoint - measurement)
+                self.Kp * (measurement - self.setpoint)
             )
 
-        error         = self.setpoint - measurement
+        error         = measurement - self.setpoint
         self._integral = float(
             max(-self.windup_limit,
                 min(self.windup_limit, self._integral + error * dt))

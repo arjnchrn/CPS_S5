@@ -62,7 +62,7 @@ SCENARIOS = [
 
 # ── Runner ────────────────────────────────────────────────────────────────────
 
-def run_scenario(attack, validator, sim_seconds=120.0, warmup=4.0):
+def run_scenario(attack, validator, sim_seconds=180.0, warmup=4.0):
     sim = CPSSimulation()
     sim.start()
     time.sleep(warmup)

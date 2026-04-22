@@ -83,7 +83,7 @@ class DriftAttack(AttackVector):
     """
     NAME = "drift"
 
-    def __init__(self, rate: float = 0.07, cap: float = 4.5):
+    def __init__(self, rate: float = 0.03, cap: float = 4.5):
         """
         Args:
             rate: Offset growth in meters per second of attack duration.
