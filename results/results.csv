@@ -1,0 +1,8 @@
+Scenario,Time_to_Unsafe_s,Total_Unsafe_s,Max_Deviation_m,Peak_Level_m,Min_Level_m,Tamper_Count,Reject_Count,Validator_FP_pct
+Baseline,—,108.2,5.0,10.0,10.0,0,0,0.0
+Drift / No Defense,—,108.4,5.0,10.0,10.0,1013,0,0.0
+Drift + Validator,—,108.3,5.0,10.0,10.0,1013,0,0.0
+Spike / No Defense,—,108.7,5.0,10.0,10.0,1017,0,0.0
+Spike + Validator,—,108.7,5.0,10.0,10.0,1016,1016,84.18
+Osc. / No Defense,—,108.6,5.0,10.0,10.0,1016,0,0.0
+Osc. + Validator,—,108.1,5.0,10.0,10.0,1011,429,35.72
