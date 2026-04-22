@@ -45,11 +45,25 @@ class AttackVector:
     def elapsed(self) -> float:
         return time.time() - self._start_time if self.active else 0.0
 
-    def tamper(self, original: float) -> tuple[float, bool]:
-        """Return (possibly_modified_setpoint, was_tampered)."""
-        raise NotImplementedError
+#    def tamper(self, original: #float) -> tuple[float, bool]:
+#        """Return #(possibly_modified_setpoint, #was_tampered)."""
+#        raise NotImplementedError
 
+def tamper(self, original: float) -> tuple[float, bool]:
+        if not self.active:
+            self._offset = 0.0
+            return original, False
 
+        # STATE-AWARE LOGIC:
+        # The validator allows max 1.2 m/s. With DT=0.1, the max jump per cycle is 0.12m.
+        # drift at exactly 95% of the maximum allowable physical rate to guarantee evasion.
+        max_stealth_jump = (1.2 * 0.1) * 0.95
+
+        self._offset += max_stealth_jump
+        tampered = min(original + self._offset, 10.0)
+
+        self.tamper_count += 1
+        return tampered, True
 # ── Attack 1: Spike ──────────────────────────────────────────────────────────
 
 class SpikeAttack(AttackVector):
